@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Blog Platform</title>
+  <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>My Personal Blog</h1>
+    <p>Jot down your thoughts. Everything is saved in your browser.</p>
+  </header>
+
+  <main>
+    <!-- New / Edit post form -->
+    <section class="form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">New Post</h2>
+      <form id="post-form" novalidate>
+        <div class="form-group">
+          <label for="post-title">Title</label>
+          <input type="text" id="post-title" name="title" placeholder="Post title" maxlength="100">
+          <span class="error-message" id="title-error" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="post-content">Content</label>
+          <textarea id="post-content" name="content" rows="6" placeholder="Write your thoughts..."></textarea>
+          <span class="error-message" id="content-error" role="alert"></span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn">Add Post</button>
+          <button type="button" id="cancel-btn" class="secondary hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Posts list, rendered by script.js -->
+    <section class="posts-section" aria-labelledby="posts-heading">
+      <h2 id="posts-heading">Your Posts</h2>
+      <div id="posts-container"></div>
+    </section>
+  </main>
+
+
+</body>
+</html>
