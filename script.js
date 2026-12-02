@@ -1,13 +1,9 @@
-/* =========================== Personal Blog Platform
-   =========================== */
-
 const STORAGE_KEY = 'blogPosts';
 
-// ---------- State ----------
 let posts = [];         
 let editingPostId = null; 
 
-// ---------- DOM Elements ----------
+
 const form = document.querySelector('#post-form');
 const titleInput = document.querySelector('#post-title');
 const contentInput = document.querySelector('#post-content');
@@ -18,14 +14,11 @@ const cancelBtn = document.querySelector('#cancel-btn');
 const formHeading = document.querySelector('#form-heading');
 const postsContainer = document.querySelector('#posts-container');
 
-// ---------- Utility Functions ----------
-
-// Generate a reasonably unique ID
 function generateId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 }
 
-// Save posts array to localStorage
+
 function savePosts() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
@@ -35,7 +28,7 @@ function savePosts() {
   }
 }
 
-// Load posts array from localStorage
+
 function loadPosts() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -47,19 +40,18 @@ function loadPosts() {
   }
 }
 
-// Escape user text so it can't inject HTML when using template literals
+
 function escapeHTML(str) {
   const div = document.createElement('div');
   div.textContent = str;
   return div.innerHTML;
 }
 
-// Format a timestamp for display
+
 function formatDate(iso) {
   return new Date(iso).toLocaleString();
 }
 
-// ---------- Validation ----------
 
 function clearErrors() {
   titleError.textContent = '';
@@ -68,7 +60,6 @@ function clearErrors() {
   contentInput.classList.remove('invalid');
 }
 
-// Returns true if valid; otherwise shows custom error messages
 function validateForm() {
   clearErrors();
   let isValid = true;
@@ -94,7 +85,7 @@ function validateForm() {
   return isValid;
 }
 
-// ---------- Rendering ----------
+
 
 function renderPosts() {
   postsContainer.innerHTML = '';
@@ -107,7 +98,6 @@ function renderPosts() {
     return;
   }
 
-  // Newest first
   const sorted = [...posts].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
   sorted.forEach(post => {
@@ -128,7 +118,7 @@ function renderPosts() {
   });
 }
 
-// ---------- Form mode helpers ----------
+
 
 function resetFormMode() {
   editingPostId = null;
@@ -155,9 +145,7 @@ function startEditing(id) {
   titleInput.focus();
 }
 
-// ---------- Event Handlers ----------
 
-// Create or update a post on submit
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (!validateForm()) return;
@@ -166,7 +154,7 @@ form.addEventListener('submit', event => {
   const content = contentInput.value.trim();
 
   if (editingPostId) {
-    // Update existing post
+
     const post = posts.find(p => p.id === editingPostId);
     if (post) {
       post.title = title;
@@ -174,7 +162,7 @@ form.addEventListener('submit', event => {
       post.updated = true;
     }
   } else {
-    // Create new post
+
     posts.push({
       id: generateId(),
       title,
@@ -188,7 +176,6 @@ form.addEventListener('submit', event => {
   renderPosts();
 });
 
-// Event delegation for Edit / Delete buttons
 postsContainer.addEventListener('click', event => {
   const btn = event.target.closest('button');
   if (!btn) return;
@@ -199,20 +186,20 @@ postsContainer.addEventListener('click', event => {
   } else if (btn.classList.contains('delete-btn')) {
     if (!confirm('Delete this post? This cannot be undone.')) return;
     posts = posts.filter(p => p.id !== id);
-    // If the deleted post was being edited, reset the form
+  
     if (editingPostId === id) resetFormMode();
     savePosts();
     renderPosts();
   }
 });
 
-// Cancel editing
+
 cancelBtn.addEventListener('click', () => {
   resetFormMode();
   renderPosts();
 });
 
-// Clear error as the user types
+
 titleInput.addEventListener('input', () => {
   titleError.textContent = '';
   titleInput.classList.remove('invalid');
@@ -222,6 +209,6 @@ contentInput.addEventListener('input', () => {
   contentInput.classList.remove('invalid');
 });
 
-// ---------- Init ----------
+
 loadPosts();
 renderPosts();
